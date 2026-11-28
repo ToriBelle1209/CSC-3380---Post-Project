@@ -3,52 +3,101 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ACM Student Chapter of UNCP &ndash; Registration</title>
+  <title>ACM Student Chapter of UNCP &ndash; Join</title>
+  <link rel="stylesheet" href="theme1.css">
   <link rel="stylesheet" href="register.css">
 </head>
 <body>
- 
-<h1>ACM Student Chapter of UNCP</h1>
-<h2>Application Form</h2>
-  
+
+<div class="grid-container">
+
+  <header>
+    <img src="UNCP-Logo.png" alt="University of North Carolina at Pembroke seal" class="logo" width="100" height="100">
+    <h1>UNCP-ACM Student Chapter</h1>
+  </header>
+
+  <div class="navBar">
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#">UNCP-CS</a></li>
+        <li><a href="#">Computer Science</a></li>
+        <li><a href="#">UNCP ACM Student Chapter</a></li>
+        <li class="right"><a href="#">Programming Competitions</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="column leftColumn">
+
+    <div class="box">
+      <h2>Why join ACM?</h2>
+      <hr>
+      <img src="ACM-Club.png" alt="Two ACM members building a hardware project together" class="center" width="546" height="363">
+      <p>The ACM Club is a student-led organization for anyone interested in computers, technology, and coding, whatever your major or experience level.</p>
+      <h3>What members get</h3>
+      <ul>
+        <li>Regular campus meetings and social events</li>
+        <li>Hackathons and coding challenges</li>
+        <li>Guest speakers and professional development</li>
+        <li>Certification reimbursement: the department pays you back when you buy and pass an approved certification</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Have a question?</h2>
+      <hr>
+      <p>Meeting updates and upcoming events are posted on the
+      <a href="https://www.instagram.com/uncp_acm/" target="_blank" rel="noopener">UNCP ACM Instagram page</a>.</p>
+    </div>
+
+  </div>
+
+  <div class="column midColumn">
+
+    <div class="box">
+      <h2>Join the UNCP ACM Chapter</h2>
+      <hr>
+      <p>Tell us a little about yourself and your interest in computing. All fields are required.</p>
+
   <form name="myform" id="myform" onsubmit="return confirmForm();">
 
     <fieldset>
       <legend>Personal Information</legend>
- 
+
       <div class="form-row">
         <div class="form-field">
           <label for="lastName">Last Name:</label>
-          <input type="text" id="lastName" name="lastName" placeholder="Last Name" required>
+          <input type="text" id="lastName" name="lastName" placeholder="Last Name" autocomplete="family-name" required>
         </div>
         <div class="form-field">
           <label for="firstName">First Name:</label>
-          <input type="text" id="firstName" name="firstName" placeholder="First Name" required>
+          <input type="text" id="firstName" name="firstName" placeholder="First Name" autocomplete="given-name" required>
         </div>
       </div>
- 
+
       <div class="form-row">
         <div class="form-field">
           <label for="address">Address:</label>
-          <input type="text" id="address" name="address" placeholder="1 University Drive" required>
+          <input type="text" id="address" name="address" placeholder="1 University Drive" autocomplete="street-address" required>
         </div>
         <div class="form-field">
-          <label for="state">Current State:</label>
+          <label for="state">City and State:</label>
           <input type="text" id="state" name="state" placeholder="City, State" required>
         </div>
       </div>
- 
+
       <div class="form-row">
         <div class="form-field">
           <label for="phone">Telephone:</label>
-          <input type="tel" id="phone" name="phone" placeholder="(123)456-7890" required>
+          <input type="tel" id="phone" name="phone" placeholder="(123)456-7890" autocomplete="tel" required>
         </div>
         <div class="form-field">
           <label for="email">Email:</label>
-          <input type="email" id="email" name="email" placeholder="name@uncp.edu" required>
+          <input type="email" id="email" name="email" placeholder="name@uncp.edu" autocomplete="email" required>
         </div>
       </div>
- 
+
       <div class="form-row">
         <div class="form-field">
           <span class="group-label">Gender:</span>
@@ -61,36 +110,38 @@
         </div>
       </div>
     </fieldset>
- 
+
     <fieldset>
       <legend>ACM Chapter Information</legend>
-      
+
       <div><strong>Current Classification</strong></div>
       <label class="inline" for="freshman">
-        <input type="checkbox" id="freshman" name="yearofstudy" value="freshman"> Freshman
+        <input type="radio" id="freshman" name="yearofstudy" value="Freshman" required> Freshman
       </label>
       <label class="inline" for="sophomore">
-        <input type="checkbox" id="sophomore" name="yearofstudy" value="sophomore"> Sophomore
+        <input type="radio" id="sophomore" name="yearofstudy" value="Sophomore"> Sophomore
       </label>
       <label class="inline" for="junior">
-        <input type="checkbox" id="junior" name="yearofstudy" value="junior"> Junior
+        <input type="radio" id="junior" name="yearofstudy" value="Junior"> Junior
       </label>
       <label class="inline" for="senior">
-        <input type="checkbox" id="senior" name="yearofstudy" value="senior"> Senior
+        <input type="radio" id="senior" name="yearofstudy" value="Senior"> Senior
       </label>
-       
+
     <div class="form-row">
         <div class="form-field">
         <br><label for="majorMinor">Current Major and Minor:</label>
           <input type="text" id="majorMinor" name="majorMinor" placeholder="Criminal Justice, Cybersecurity" required>
         </div>
     </div>
-    
+
     <div class="form-field">
         <br><label for="experience">Programming &ndash; Years of Experience:</label>
-            <input type="range" id="experience" name="experience" min="0" max="20" value="0">
+            <input type="range" id="experience" name="experience" min="0" max="20" value="0"
+                   oninput="document.getElementById('experienceOut').textContent = this.value">
+            <span class="range-value"><output id="experienceOut" for="experience">0</output> years</span>
     </div>
- 
+
     <div class="form-row">
         <div class="form-field full">
         <br><label for="languages">Select all the programming languages you know (hold ctrl or shift key to select multiple entries):</label>
@@ -102,95 +153,91 @@
           </select>
         </div>
     </div>
- 
+
     <div class="form-field full">
       <br><label for="about">Write something interesting about you:</label>
       <textarea id="about" name="about" rows="3" required></textarea>
     </div>
- 
+
     <div class="form-buttons">
-      <br><input type="submit" value="Send">
-      <input type="reset" value="Reset">
+      <br><input type="submit" value="Review application">
+      <input type="reset" value="Clear form">
     </div>
- 
+
     </fieldset>
- 
+
     </form>
 
+    </div>
+
+  </div>
+
+  <div class="column rightColumn">
+
+    <div class="box">
+      <img src="UNCP-Sign.jpg" alt="Two students talking through code on a computer monitor" class="center" width="615" height="325">
+    </div>
+
+    <div class="box videoBox">
+      <h2>See the chapter in action</h2>
+      <hr>
+      <iframe
+        src="https://www.youtube.com/embed/c19AVSNaXEk"
+        title="UNCP ACM highlights video"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>
+      <p>Watch highlights from our latest event and see what the chapter is about.</p>
+    </div>
+
+  </div>
+
+  <footer>
+    <p><a href="index.html">Home</a> | <a href="#">Terms of Use</a> | <a href="#">Contact Us</a></p>
+    <p>PEMBROKE - NC &#8226; (910) 521-6000 &#8226;<br>
+    <span class="copyright">Copyright &copy; 2026 UNCP ACM</span> All Rights Reserved</p>
+  </footer>
+
+</div>
+
   <script>
+    // Saves the form to localStorage, then opens confirm.html.
+    // (Step 2 replaces localStorage with a real backend + database.)
     function confirmForm() {
+      try {
+        var textFields = [
+          "firstName", "lastName", "address", "state",
+          "phone", "email", "majorMinor", "experience", "about"
+        ];
 
-    // Save the first name
-      var firstName = document.getElementById("firstName").value;
-      localStorage.setItem("firstName", firstName);
+        for (var i = 0; i < textFields.length; i++) {
+          var value = document.getElementById(textFields[i]).value.trim();
+          localStorage.setItem(textFields[i], value);
+        }
 
-    // Save the other text fields
-      var fields = [
-        "lastName",
-        "address",
-        "state",
-        "phone",
-        "email",
-        "majorMinor",
-        "experience",
-        "about"
-      ];
+        var gender = document.querySelector('input[name="gender"]:checked');
+        localStorage.setItem("gender", gender ? gender.value : "");
 
-      for (var i = 0; i < fields.length; i++) {
-        var fieldValue = document.getElementById(fields[i]).value;
-        localStorage.setItem(fields[i], fieldValue);
-    }
+        var year = document.querySelector('input[name="yearofstudy"]:checked');
+        localStorage.setItem("yearofstudy", year ? year.value : "");
 
-    // Save the gender
-      var gender = document.querySelector(
-        'input[name="gender"]:checked'
-    );
+        var selectedLanguages = [];
+        var options = document.getElementById("languages").selectedOptions;
+        for (var j = 0; j < options.length; j++) {
+          selectedLanguages.push(options[j].value);
+        }
+        localStorage.setItem("languages", JSON.stringify(selectedLanguages));
 
-      localStorage.setItem(
-        "gender",
-      gender ? gender.value : ""
-    );
-
-    // Save the classification
-      var years = document.querySelectorAll(
-        'input[name="yearofstudy"]:checked'
-    );
-      
-      var selectedYears = [];
-
-      for (var i = 0; i < years.length; i++) {
-        selectedYears.push(years[i].value);
-    }
-
-    localStorage.setItem(
-      "yearofstudy", 
-      JSON.stringify(selectedYears)
-    );
-
-    // Save the selected programming languages
-      var languageOptions = document.getElementById("languages").selectedOptions;
-      
-      var selectedLanguages = [];
-
-      for (var i = 0; i < languageOptions.length; i++) {
-          selectedLanguages.push(languageOptions[i].value);
+        window.location.href = "confirm.html";
+      } catch (error) {
+        alert("Could not save your application: " + error.message);
       }
 
-      localStorage.setItem("languages", JSON.stringify(selectedLanguages));
-
-    // Go to the confirmation page
-      {
-      window.location.href = new URL(
-        "confirm.html",
-        window.location.href
-          ).href;
-      } catch (error) {
-        alert("Could not open the confirmation page: " + error.message);
-      }   
-
-          return false;
-
+      // Always stop the browser's normal form submit; we navigate ourselves.
+      return false;
+    }
   </script>
- 
+
 </body>
 </html>
