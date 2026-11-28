@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ACM Student Chapter of UNCP &ndash; Registration</title>
+  <link rel="stylesheet" href="register.css">
+</head>
+<body>
+ 
+<h1>ACM Student Chapter of UNCP</h1>
+<h2>Application Form</h2>
+  
+  <form name="myform" id="myform" onsubmit="return confirmForm();">
+
+    <fieldset>
+      <legend>Personal Information</legend>
+ 
+      <div class="form-row">
+        <div class="form-field">
+          <label for="lastName">Last Name:</label>
+          <input type="text" id="lastName" name="lastName" placeholder="Last Name" required>
+        </div>
+        <div class="form-field">
+          <label for="firstName">First Name:</label>
+          <input type="text" id="firstName" name="firstName" placeholder="First Name" required>
+        </div>
+      </div>
+ 
+      <div class="form-row">
+        <div class="form-field">
+          <label for="address">Address:</label>
+          <input type="text" id="address" name="address" placeholder="1 University Drive" required>
+        </div>
+        <div class="form-field">
+          <label for="state">Current State:</label>
+          <input type="text" id="state" name="state" placeholder="City, State" required>
+        </div>
+      </div>
+ 
+      <div class="form-row">
+        <div class="form-field">
+          <label for="phone">Telephone:</label>
+          <input type="tel" id="phone" name="phone" placeholder="(123)456-7890" required>
+        </div>
+        <div class="form-field">
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" placeholder="name@uncp.edu" required>
+        </div>
+      </div>
+ 
+      <div class="form-row">
+        <div class="form-field">
+          <span class="group-label">Gender:</span>
+          <label class="inline" for="genderMale">
+            <input type="radio" id="genderMale" name="gender" value="male" required> Male
+          </label>
+          <label class="inline" for="genderFemale">
+            <input type="radio" id="genderFemale" name="gender" value="female" required> Female
+          </label>
+        </div>
+      </div>
+    </fieldset>
+ 
+    <fieldset>
+      <legend>ACM Chapter Information</legend>
+      
+      <div><strong>Current Classification</strong></div>
+      <label class="inline" for="freshman">
+        <input type="checkbox" id="freshman" name="yearofstudy" value="freshman"> Freshman
+      </label>
+      <label class="inline" for="sophomore">
+        <input type="checkbox" id="sophomore" name="yearofstudy" value="sophomore"> Sophomore
+      </label>
+      <label class="inline" for="junior">
+        <input type="checkbox" id="junior" name="yearofstudy" value="junior"> Junior
+      </label>
+      <label class="inline" for="senior">
+        <input type="checkbox" id="senior" name="yearofstudy" value="senior"> Senior
+      </label>
+       
+    <div class="form-row">
+        <div class="form-field">
+        <br><label for="majorMinor">Current Major and Minor:</label>
+          <input type="text" id="majorMinor" name="majorMinor" placeholder="Criminal Justice, Cybersecurity" required>
+        </div>
+    </div>
+    
+    <div class="form-field">
+        <br><label for="experience">Programming &ndash; Years of Experience:</label>
+            <input type="range" id="experience" name="experience" min="0" max="20" value="0">
+    </div>
+ 
+    <div class="form-row">
+        <div class="form-field full">
+        <br><label for="languages">Select all the programming languages you know (hold ctrl or shift key to select multiple entries):</label>
+          <select id="languages" name="languages" multiple required>
+            <option value="c++">C++</option>
+            <option value="java">Java</option>
+            <option value="c#">C#</option>
+            <option value="python">Python</option>
+          </select>
+        </div>
+    </div>
+ 
+    <div class="form-field full">
+      <br><label for="about">Write something interesting about you:</label>
+      <textarea id="about" name="about" rows="3" required></textarea>
+    </div>
+ 
+    <div class="form-buttons">
+      <br><input type="submit" value="Send">
+      <input type="reset" value="Reset">
+    </div>
+ 
+    </fieldset>
+ 
+    </form>
+
+  <script>
+    function confirmForm() {
+
+    // Save the first name
+      var firstName = document.getElementById("firstName").value;
+      localStorage.setItem("firstName", firstName);
+
+    // Save the other text fields
+      var fields = [
+        "lastName",
+        "address",
+        "state",
+        "phone",
+        "email",
+        "majorMinor",
+        "experience",
+        "about"
+      ];
+
+      for (var i = 0; i < fields.length; i++) {
+        var fieldValue = document.getElementById(fields[i]).value;
+        localStorage.setItem(fields[i], fieldValue);
+    }
+
+    // Save the gender
+      var gender = document.querySelector(
+        'input[name="gender"]:checked'
+    );
+
+      localStorage.setItem(
+        "gender",
+      gender ? gender.value : ""
+    );
+
+    // Save the classification
+      var years = document.querySelectorAll(
+        'input[name="yearofstudy"]:checked'
+    );
+      
+      var selectedYears = [];
+
+      for (var i = 0; i < years.length; i++) {
+        selectedYears.push(years[i].value);
+    }
+
+    localStorage.setItem(
+      "yearofstudy", 
+      JSON.stringify(selectedYears)
+    );
+
+    // Save the selected programming languages
+      var languageOptions = document.getElementById("languages").selectedOptions;
+      
+      var selectedLanguages = [];
+
+      for (var i = 0; i < languageOptions.length; i++) {
+          selectedLanguages.push(languageOptions[i].value);
+      }
+
+      localStorage.setItem("languages", JSON.stringify(selectedLanguages));
+
+    // Go to the confirmation page
+      {
+      window.location.href = new URL(
+        "confirm.html",
+        window.location.href
+          ).href;
+      } catch (error) {
+        alert("Could not open the confirmation page: " + error.message);
+      }   
+
+          return false;
+
+  </script>
+ 
+</body>
+</html>
