@@ -1,0 +1,376 @@
+
+/* Landing page layout */
+
+.landingColumns {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 25px;
+  align-items: start;
+  width: 100%;
+  padding: 20px;
+}
+
+/* Landing page banner */
+
+.landingHeader {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 30px 45px;
+
+  background: linear-gradient(
+    120deg,
+    #4a1830,
+    #8e2452,
+    #c2185b
+  );
+
+  border-bottom: 6px solid #f8bbd0;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+/* University seal */
+
+.headerLogo {
+  background-color: white;
+  width: 115px;
+  height: 115px;
+  min-width: 115px;
+  border-radius: 50%;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+}
+
+.headerLogo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Header wording */
+
+.headerText {
+  flex: 1;
+}
+
+.universityName {
+  color: #f8bbd0;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin: 0 0 8px;
+}
+
+.headerText h1 {
+  color: white;
+  font-size: 30px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.headerText h2 {
+  color: #f8bbd0;
+  font-size: 16px;
+  letter-spacing: 4px;
+  margin: 10px 0 0;
+}
+
+/* Small tagline */
+
+.headerTagline {
+  color: #fce4ec;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  align-self: flex-end;
+  white-space: nowrap;
+}
+
+/* Mobile layout */
+
+@media (max-width: 700px) {
+  .landingHeader {
+    flex-direction: column;
+    text-align: center;
+    padding: 25px 15px;
+    gap: 15px;
+  }
+
+  .headerLogo {
+    width: 95px;
+    height: 95px;
+    min-width: 95px;
+  }
+
+  .headerText h1 {
+    font-size: 23px;
+  }
+
+  .headerTagline {
+    align-self: center;
+  }
+}
+/* Both columns */
+
+.landingColumns .column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Main section boxes */
+
+.landingColumns .box {
+  background-color: #fff;
+  border: 2px solid #f4bfd2;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(194, 24, 91, 0.08);
+}
+
+/* Section headings */
+
+.landingColumns h2 {
+  color: #c2185b;
+  margin-top: 0;
+}
+
+.landingColumns hr {
+  border: 0;
+  height: 2px;
+  background-color: #f8bbd0;
+  margin-bottom: 20px;
+}
+
+/* About ACM image */
+
+.infoCol img.center {
+  display: block;
+  width: 100%;
+  max-width: 546px;
+  height: auto;
+  margin: 15px auto 20px;
+  border: 3px solid #f8bbd0;
+  border-radius: 12px;
+}
+
+/* Login form */
+
+.loginForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.loginForm label {
+  font-weight: bold;
+  color: #4a1830;
+}
+
+.loginForm input[type="text"],
+.loginForm input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e8a5bd;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.loginForm input[type="submit"] {
+  background-color: #c2185b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.loginForm input[type="submit"]:hover {
+  background-color: #a3154d;
+}
+
+.registerLink {
+  text-align: center;
+  margin-bottom: 0;
+}
+
+/* Contact information */
+
+.contactList {
+  padding-left: 20px;
+}
+
+.contactList li {
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+
+.landingColumns a {
+  color: #c2185b;
+  font-weight: 600;
+}
+
+.landingColumns a:hover {
+  color: #8e1244;
+}
+
+/* Centered landing page footer */
+
+.landingGrid footer {
+  text-align: center;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.landingGrid footer p {
+  text-align: center;
+  margin: 8px 0;
+  line-height: 1.6;
+}
+
+.landingGrid footer a {
+  display: inline-block;
+}
+
+/* Login error message */
+
+.formMessage {
+  color: #c2185b;
+  font-weight: bold;
+  margin: 0;
+}
+
+
+/* Registration page background */
+
+.registerPage {
+  background-color: #fff5f9;
+  padding: 25px 15px;
+}
+
+/* Main registration form */
+
+.registerPage form {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 30px;
+  background-color: #ffffff;
+  border: 2px solid #f4bfd2;
+  border-radius: 18px;
+  box-shadow: 0 5px 18px rgba(194, 24, 91, 0.10);
+}
+
+/* Individual form sections */
+
+.registerSection {
+  background-color: #fff8fb;
+  border: 2px solid #f4bfd2;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 25px;
+}
+
+/* Section headings */
+
+.registerSection h2 {
+  color: #a3154d;
+  background-color: #fce4ec;
+  border-left: 6px solid #c2185b;
+  border-radius: 7px;
+  padding: 12px 15px;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+/* Form labels */
+
+.registerPage label {
+  color: #4a1830;
+  font-weight: 600;
+}
+
+/* Text fields and dropdowns */
+
+.registerPage input[type="text"],
+.registerPage input[type="email"],
+.registerPage input[type="password"],
+.registerPage input[type="number"],
+.registerPage select {
+  border: 1.5px solid #e8a5bd;
+  border-radius: 8px;
+  padding: 11px;
+  background-color: #fffafd;
+}
+
+/* Highlight fields when selected */
+
+.registerPage input:focus,
+.registerPage select:focus {
+  outline: none;
+  border: 2px solid #c2185b;
+  box-shadow: 0 0 5px rgba(194, 24, 91, 0.2);
+}
+
+/* Submit button */
+
+.registerPage input[type="submit"] {
+  background-color: #c2185b;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 13px 25px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.registerPage input[type="submit"]:hover {
+  background-color: #8e1244;
+}
+
+/* Centered footer */
+
+.registerPage footer {
+  text-align: center;
+  padding: 25px;
+}
+
+.registerPage footer p {
+  text-align: center;
+  margin: 8px 0;
+  line-height: 1.6;
+}
+
+/* Mobile screens */
+
+@media (max-width: 700px) {
+  .registerPage form {
+    padding: 18px;
+  }
+
+  .registerSection {
+    padding: 15px;
+  }
+}
+
+/* Responsive layout for phones and smaller screens */
+
+@media (max-width: 800px) {
+  .landingColumns {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  .landingColumns .box {
+    padding: 18px;
+  }
+}

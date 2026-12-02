@@ -1,0 +1,102 @@
+/* Shared by every page: sticky navigation, mobile menu, buttons. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+.navBar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav li a[aria-current] {
+  font-weight: bold;
+  box-shadow: inset 0 -4px 0 #e88eaf;
+  color: #c2185b;
+}
+
+nav li a.join {
+  background-color: #f8bbd0;
+  color: #4a1830;
+  font-weight: bold;
+  border-radius: 20px;
+}
+
+nav li a.join:hover {
+  background-color: #e88eaf;
+}
+
+.menuToggle {
+  background-color: #fff8fb;
+  color: #4a1830;
+}
+
+.btn.primary {
+  background-color: #f8bbd0;
+  color: #4a1830;
+  font-weight: bold;
+  border-color: #e88eaf;
+}
+
+.btn.primary:hover {
+  background-color: #e88eaf;
+}
+
+nav a:focus-visible,
+.menuToggle:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid #317df8;
+  outline-offset: -3px;
+}
+
+/* Menu button: only shown on phones, and only when JavaScript is running */
+.menuToggle {
+  display: none;
+  width: 100%;
+  padding: 14px 16px;
+  border: 0;
+  background-color: rgb(253, 255, 253);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: left;
+  cursor: pointer;
+}
+
+@media (max-width: 800px) {
+  .js .menuToggle { display: block; }
+  .js nav:not(.open) ul { display: none; }
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 10px 22px;
+  margin: 0 10px 10px 0;
+  border: 2px solid #fa60c7;
+  border-radius: 6px;
+  background-color: #fff;
+  color: #fa60c7;
+  font-family: inherit;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: #e9e9e9;
+}
+
+.btn.primary {
+  background-color: rgb(255, 187, 232);
+  font-weight: bold;
+}
+
+.btn.primary:hover {
+  background-color: rgb(255, 160, 220);
+}

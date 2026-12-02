@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UNCP-ACM Student Chapter</title>
+
+  <link rel="stylesheet" href="theme1.css">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="landing.css">
+
+  <script src="auth.js"></script>
+  <script src="site.js"></script>
+</head>
+
+<body>
+
+<div class="grid-container landingGrid" id="top">
+
+  <header class="landingHeader">
+
+    <div class="headerLogo">
+      <img src="UNCP-Logo.png"
+          alt="University of North Carolina at Pembroke seal">
+    </div>
+
+    <div class="headerText">
+      <p class="universityName">
+        UNIVERSITY OF NORTH CAROLINA AT PEMBROKE
+      </p>
+
+      <h1>
+        Association for Computing Machinery
+      </h1>
+
+      <h2>STUDENT CHAPTER</h2>
+    </div>
+
+    <div class="headerTagline">
+      INNOVATE • CONNECT • CREATE
+    </div>
+
+  </header>
+
+  <main class="landingColumns">
+
+    <!-- LEFT COLUMN: ABOUT ACM -->
+    <div class="column infoCol">
+
+      <div class="box">
+        <h2>About UNCP ACM Student Chapter</h2>
+        <hr>
+
+        <img src="ACM-Club.png"
+             alt="Two ACM members working together on a hardware project"
+             class="center" width="546" height="363">
+
+        <p>
+          The UNCP Association for Computing Machinery (ACM) Student Chapter
+          is a student-led organization that welcomes students of all majors
+          and experience levels who are interested in technology and computing.
+          Whether you are interested in programming, software development,
+          cybersecurity, artificial intelligence, robotics, or other areas
+          of technology, ACM provides a space to explore your interests,
+          develop new skills, and connect with other students who share similar
+          goals.
+        </p>
+
+        <ul>
+          <li>Hands-on workshops, coding challenges, and technical interview preparation</li>
+          <li>Collaborative projects, robotics initiatives, and opportunities to apply classroom knowledge</li>
+          <li>Guest speakers, networking opportunities, and the annual Hackulator Hackathon</li>
+          <li>Certification reimbursement opportunities to support professional development</li>
+          <li>Opportunities to build teamwork, leadership, problem-solving, and technical skills</li>
+        </ul>
+
+        <p>
+          Whether you are just beginning to explore computing or already have
+          experience in the field, UNCP ACM offers opportunities to learn,
+          contribute, and grow. Join us and become part of a community that
+          encourages innovation, collaboration, and a shared passion for
+          technology!
+        </p>
+      </div>
+
+    </div>
+
+
+    <!-- RIGHT COLUMN: LOGIN AND CONTACT -->
+    <div class="column loginCol">
+
+      <!-- MEMBER LOGIN -->
+      <div class="box">
+        <h2>Member Login</h2>
+        <hr>
+
+        <form class="loginForm" id="loginForm">
+
+          <label for="user">Username</label>
+          <input type="text" id="user" name="username"
+                 autocomplete="username" required>
+
+          <label for="pass">Password</label>
+          <input type="password" id="pass" name="password"
+                 autocomplete="current-password" required>
+
+          <p class="formMessage" id="loginMessage" role="alert"></p>
+
+          <input type="submit" value="Log in">
+
+        </form>
+
+        <p class="registerLink">
+          New to UNCP ACM?
+          <a href="register.html">Register here!</a>
+        </p>
+      </div>
+
+
+      <!-- CONTACT US -->
+      <div class="box" id="contact">
+
+        <h2>Contact Us</h2>
+        <hr>
+
+        <p>
+          Have questions or want to learn more about UNCP ACM?
+          Send us a message through our
+          <a href="https://www.instagram.com/uncp_acm/"
+             target="_blank" rel="noopener">
+            Instagram page
+          </a>
+          or contact one of our chapter officers below.
+        </p>
+
+        <ul class="contactList">
+
+          <li>
+            <strong>President - Allyson Taylor</strong>
+            <br>
+            <a href="mailto:at0080@bravemail.uncp.edu">
+              at0080@bravemail.uncp.edu
+            </a>
+          </li>
+
+          <li>
+            <strong>Vice President - Ezequiel Delgado Diaz</strong>
+            <br>
+            <a href="mailto:ed0031@bravemail.uncp.edu">
+              ed0031@bravemail.uncp.edu
+            </a>
+          </li>
+
+          <li>
+            <strong>Secretary - Eniola Osunsanya</strong>
+            <br>
+            <a href="mailto:eao010@bravemail.uncp.edu">
+              eao010@bravemail.uncp.edu
+            </a>
+          </li>
+
+        </ul>
+
+        <p>
+          For additional information, visit the
+          <a href="https://www.uncp.edu/academics/colleges-and-schools/college-of-arts-and-sciences/mathematics-and-computer-science/index.html"
+             target="_blank" rel="noopener">
+            UNCP Department of Mathematics and Computer Science
+          </a>.
+        </p>
+
+      </div>
+
+    </div>
+
+  </main>
+
+
+  <footer>
+    <p>
+      <a href="#top">Home</a> |
+      <a href="#">Terms of Use</a> |
+      <a href="#contact">Contact Us</a>
+    </p>
+
+    <p>
+      PEMBROKE - NC &#8226; (910) 521-6000
+      <br>
+      <span class="copyright">Copyright &copy; 2026 UNCP ACM</span>
+      All Rights Reserved
+    </p>
+  </footer>
+
+</div>
+
+
+<script>
+// Member login: check the username and password, then go straight to the members homepage.
+document.getElementById("loginForm").addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  var message = document.getElementById("loginMessage");
+  message.textContent = "";
+
+  ACMAuth.login(
+    document.getElementById("user").value,
+    document.getElementById("pass").value
+  )
+    .then(function (ok) {
+      if (ok) {
+        window.location.href = "homepage.html";
+      } else {
+        message.textContent = "That username or password isn't right.";
+      }
+    })
+    .catch(function (error) {
+      message.textContent = error.message;
+    });
+});
+</script>
+
+</body>
+</html>

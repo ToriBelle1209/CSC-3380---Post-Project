@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ACM Student Chapter of UNCP &ndash; Join</title>
+  <link rel="stylesheet" href="theme1.css">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="register.css">
+  <link rel="stylesheet" href="landing.css">
+  <script src="auth.js"></script>
+  <script src="site.js"></script>
+</head>
+
+<body class="registerPage">
+
+<div class="grid-container twoCol">
+
+  <header class="landingHeader">
+
+  <div class="headerLogo">
+    <img src="UNCP-Logo.png"
+         alt="University of North Carolina at Pembroke seal">
+  </div>
+
+  <div class="headerText">
+    <p class="universityName">
+      UNIVERSITY OF NORTH CAROLINA AT PEMBROKE
+    </p>
+
+    <h1>Association for Computing Machinery</h1>
+
+    <h2>STUDENT CHAPTER</h2>
+  </div>
+
+  <div class="headerTagline">
+    INNOVATE • CONNECT • CREATE
+  </div>
+
+</header>
+
+  <main class="formCol">
+    <div class="box">
+
+    <h2>Join the UNCP ACM Chapter!</h2>
+    <hr>
+
+    <p class="note">
+      Complete the form below to get started. All fields are required!
+    </p>
+
+    <form name="myform" id="myform" onsubmit="return confirmForm();">
+
+      <fieldset>
+        <legend>Personal Information</legend>
+
+        <div class="fields">
+
+          <!-- First and Last Name -->
+          <div class="form-row">
+            <div class="form-field">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" name="firstName" required>
+            </div>
+
+            <div class="form-field">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" name="lastName" required>
+            </div>
+          </div>
+
+          <!-- Email and Telephone -->
+          <div class="form-row">
+            <div class="form-field">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="name@uncp.edu" required>
+            </div>
+
+            <div class="form-field">
+              <label for="phone">Telephone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="(123) 456-7890" required>
+            </div>
+          </div>
+
+          <!-- Street Address and City/State -->
+          <div class="form-row">
+            <div class="form-field">
+              <label for="address">Street Address</label>
+              <input type="text" id="address" name="address" required>
+            </div>
+
+            <div class="form-field">
+              <label for="state">City and State</label>
+              <input type="text" id="state" name="state" placeholder="Pembroke, NC" required>
+            </div>
+          </div>
+
+          <!-- Gender -->
+          <div class="form-field">
+            <span class="group-label" id="genderLabel">Gender</span>
+
+            <div class="chips" role="radiogroup" aria-labelledby="genderLabel">
+
+              <label class="chip">
+                <input type="radio" id="genderMale" name="gender" value="male" required> Male
+              </label>
+
+              <label class="chip">
+                <input type="radio" id="genderFemale" name="gender" value="female"> Female
+              </label>
+
+            </div>
+          </div>
+
+        </div>
+      </fieldset>
+
+      <!-- Academic Background-->
+      <fieldset>
+        <legend>Academic Background</legend>
+
+        <div class="fields">
+
+          <!-- Classification -->
+          <div class="form-field">
+            <span class="group-label" id="classLabel"> Current Classification</span>
+
+            <div class="chips classification" role="radiogroup" aria-labelledby="classLabel">
+
+              <label class="chip">
+                <input type="radio" id="freshman" name="yearofstudy" value="Freshman" required> Freshman
+              </label>
+
+              <label class="chip">
+                <input type="radio" id="sophomore" name="yearofstudy" value="Sophomore"> Sophomore
+              </label>
+
+              <label class="chip">
+                <input type="radio" id="junior" name="yearofstudy" value="Junior"> Junior
+              </label>
+
+              <label class="chip">
+                <input type="radio" id="senior" name="yearofstudy" value="Senior"> Senior
+              </label>
+
+            </div>
+          </div>
+
+          <!-- Major and Minor -->
+          <div class="form-field full">
+            <label for="majorMinor">Current Major and Minor</label>
+            <input type="text" id="majorMinor" name="majorMinor"
+                   placeholder="Criminal Justice, Cybersecurity" required>
+          </div>
+
+          <!-- Programming Experience -->
+          <div class="form-field full">
+            <label for="experience">Programming Experience</label>
+
+            <input type="range" id="experience" name="experience" min="0" max="20" value="0" oninput="document.getElementById('experienceOut').textContent = this.value">
+
+            <span class="range-value">
+              <output id="experienceOut" for="experience">0</output> years
+            </span>
+          </div>
+
+          <!-- Programming Languages -->
+          <div class="form-field full">
+            <span class="group-label" id="langLabel">
+              Programming Languages You Know
+            </span>
+
+            <div class="chips" role="group"
+                 aria-labelledby="langLabel">
+
+              <label class="chip">
+                <input type="checkbox" name="languages"
+                       value="None yet"> None yet
+              </label>
+
+              <label class="chip">
+                <input type="checkbox" name="languages"
+                       value="C++"> C++
+              </label>
+
+              <label class="chip">
+                <input type="checkbox" name="languages"
+                       value="Java"> Java
+              </label>
+
+              <label class="chip">
+                <input type="checkbox" name="languages"
+                       value="C#"> C#
+              </label>
+
+              <label class="chip">
+                <input type="checkbox" name="languages"
+                       value="Python"> Python
+              </label>
+
+            </div>
+          </div>
+
+
+          <div class="form-field full">
+            <label for="about">Tell Us Something Interesting About Yourself</label>
+            <textarea id="about" name="about" rows="4"
+                      placeholder="Share your interests, hobbies, or what you hope to gain from joining ACM..."
+                      required></textarea>
+          </div>
+
+        </div>
+      </fieldset>
+
+      <!-- ACCOUNT INFORMATION -->
+<fieldset>
+  <legend>Create Your Login</legend>
+
+  <div class="fields">
+
+    <div class="form-field">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username"
+             autocomplete="username"
+             pattern="[A-Za-z0-9_]{3,20}"
+             title="3 to 20 letters, numbers or underscores"
+             required>
+
+      <span class="hint">
+        3–20 letters, numbers, or underscores.
+      </span>
+    </div>
+
+    <br><div class="form-field">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password"
+             autocomplete="new-password"
+             minlength="8" required>
+
+      <span class="hint">
+        Password must contain at least 8 characters.
+      </span>
+    </div>
+
+    <div class="form-field">
+      <label for="confirmPassword">Confirm Password</label>
+      <input type="password" id="confirmPassword"
+             name="confirmPassword"
+             autocomplete="new-password" required>
+
+      <span class="hint">
+        Re-enter your password to confirm.
+      </span>
+    </div>
+
+  </div>
+</fieldset>
+
+      <!-- FORM ACTIONS -->
+      <div class="form-buttons">
+        <input type="submit" value="Review Application">
+        <input type="reset" value="Clear Form">
+      </div>
+
+    </form>
+  </div>
+</main>
+
+  <footer>
+    <p><a href="index.html">Home</a> | <a href="#">Terms of Use</a> | <a href="index.html#contact">Contact Us</a></p>
+    <p>PEMBROKE - NC &#8226; (910) 521-6000 &#8226;<br>
+    <span class="copyright">Copyright &copy; 2026 UNCP ACM</span> All Rights Reserved</p>
+  </footer>
+
+</div>
+
+  <script>
+    // Checks the form, keeps the application for the next page, then opens confirm.html.
+    // (Step 2 replaces this browser-only storage with a real backend + database.)
+    function confirmForm() {
+      try {
+        var langBoxes = document.querySelectorAll('input[name="languages"]');
+        var languages = [];
+        for (var j = 0; j < langBoxes.length; j++) {
+          if (langBoxes[j].checked) { languages.push(langBoxes[j].value); }
+        }
+        if (languages.length === 0) {
+          langBoxes[0].setCustomValidity("Choose at least one option, or None yet.");
+          langBoxes[0].reportValidity();
+          return false;
+        }
+
+        var usernameBox = document.getElementById("username");
+        if (ACMAuth.userExists(usernameBox.value)) {
+          usernameBox.setCustomValidity("That username is already taken. Please choose another.");
+          usernameBox.reportValidity();
+          return false;
+        }
+
+        var password = document.getElementById("password").value;
+        var confirmBox = document.getElementById("confirmPassword");
+        if (confirmBox.value !== password) {
+          confirmBox.setCustomValidity("The passwords don't match.");
+          confirmBox.reportValidity();
+          return false;
+        }
+
+        var profile = { languages: languages };
+        ["firstName", "lastName", "address", "state", "phone", "email",
+        "majorMinor", "about", "username"].forEach(function (id) {
+          profile[id] = document.getElementById(id).value.trim();
+        });
+
+profile.experience = document.getElementById("experience").value;
+
+        var gender = document.querySelector('input[name="gender"]:checked');
+        profile.gender = gender ? gender.value : "";
+
+        var year = document.querySelector('input[name="yearofstudy"]:checked');
+        profile.yearofstudy = year ? year.value : "";
+
+        ACMAuth.savePending(profile, password).then(function () {
+          window.location.href = "confirm.html";
+        }).catch(function (error) {
+          alert("Could not save your application: " + error.message);
+        });
+      } catch (error) {
+        alert("Could not save your application: " + error.message);
+      }
+
+      // Always stop the browser's normal form submit; we navigate ourselves.
+      return false;
+    }
+
+    // Clear custom error messages as soon as the person edits the field.
+    ["username", "confirmPassword", "password"].forEach(function (id) {
+      document.getElementById(id).addEventListener("input", function () {
+        document.getElementById("username").setCustomValidity("");
+        document.getElementById("confirmPassword").setCustomValidity("");
+      });
+    });
+
+    // "None yet" and the named languages are mutually exclusive.
+    (function () {
+      var boxes = document.querySelectorAll('input[name="languages"]');
+      Array.prototype.forEach.call(boxes, function (box) {
+        box.addEventListener("change", function () {
+          boxes[0].setCustomValidity("");
+          if (!box.checked) { return; }
+          Array.prototype.forEach.call(boxes, function (other) {
+            var noneInvolved = (box === boxes[0]) || (other === boxes[0]);
+            if (other !== box && noneInvolved) { other.checked = false; }
+          });
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>ACM Student Chapter of UNCP &ndash; Confirm Application</title>
+
+  <link rel="stylesheet" href="theme1.css">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="register.css">
+
+  <script src="auth.js"></script>
+  <script src="site.js"></script>
+</head>
+
+<body class="confirmPage">
+
+<div class="grid-container">
+
+  <!-- Header Banner -->
+  
+<header class="landingHeader">
+
+  <div class="headerLogo">
+    <img src="UNCP-Logo.png"
+         alt="University of North Carolina at Pembroke seal">
+  </div>
+
+  <div class="headerText">
+    <p class="universityName">
+      UNIVERSITY OF NORTH CAROLINA AT PEMBROKE
+    </p>
+
+    <h1>Association for Computing Machinery</h1>
+
+    <h2>STUDENT CHAPTER</h2>
+  </div>
+
+  <div class="headerTagline">
+    INNOVATE • CONNECT • CREATE
+  </div>
+
+</header>
+
+
+  <!-- Main Confirmation Content -->
+  <main class="confirmContent">
+
+  <div class="box confirmBox">
+
+    <h2>Confirm Your Application</h2>
+
+    <hr>
+
+    <p id="message" role="status"></p>
+
+    <dl id="summary" class="summary" hidden></dl>
+
+    <p id="actions" hidden>
+      <button class="button primary" type="button" id="submitBtn">
+        Submit Application
+      </button>
+
+      <a class="button" id="editLink" href="register.html">
+        Edit Application
+      </a>
+    </p>
+
+  </div>
+
+</main>
+
+  <!-- Footer -->
+  <footer>
+    <p>
+      <a href="index.html">Home</a> |
+      <a href="#">Terms of Use</a> |
+      <a href="index.html#contact">Contact Us</a>
+    </p>
+
+    <p>
+      PEMBROKE - NC &#8226; (910) 521-6000 &#8226;<br>
+      <span class="copyright">Copyright &copy; 2026 UNCP ACM</span>
+      All Rights Reserved
+    </p>
+  </footer>
+
+</div>
+
+<script>
+
+// Each row: [label, profile key, optional formatter]
+var rows = [
+  ["First name", "firstName"],
+  ["Last name", "lastName"],
+  ["Address", "address"],
+  ["City, state", "state"],
+  ["Telephone", "phone"],
+  ["Email", "email"],
+  ["Gender", "gender"],
+  ["Classification", "yearofstudy"],
+  ["Major and minor", "majorMinor"],
+  ["Programming experience", "experience", function (v) {
+    return v + " years";
+  }],
+  ["Languages known", "languages", function (list) {
+    return list.length ? list.join(", ") : "None selected";
+  }],
+  ["About you", "about"],
+  ["Username", "username"]
+];
+
+function addRow(summary, label, text) {
+
+  var wrapper = document.createElement("div");
+  wrapper.className = "summary-row";
+
+  var dt = document.createElement("dt");
+  var dd = document.createElement("dd");
+
+  dt.textContent = label;
+  dd.textContent = text;
+
+  wrapper.appendChild(dt);
+  wrapper.appendChild(dd);
+
+  summary.appendChild(wrapper);
+}
+
+function showConfirmation() {
+
+  var message = document.getElementById("message");
+  var summary = document.getElementById("summary");
+  var actions = document.getElementById("actions");
+
+  var pending = ACMAuth.getPending();
+
+  if (!pending) {
+
+    message.textContent =
+      "We couldn't find an application. Fill out the form to apply.";
+
+    actions.hidden = false;
+
+    document.getElementById("submitBtn").hidden = true;
+
+    document.getElementById("editLink").textContent =
+      "Open application form";
+
+    return;
+  }
+
+  var profile = pending.profile;
+
+  message.textContent =
+    "Thanks, " + profile.firstName +
+    ". Check your details below, then submit or edit anything that's wrong.";
+
+  rows.forEach(function (row) {
+
+    var value = profile[row[1]];
+
+    var empty =
+      value === undefined || value === "" || value === null;
+
+    addRow(
+      summary,
+      row[0],
+      empty ? "Not provided" : (row[2] ? row[2](value) : value)
+    );
+
+  });
+
+  addRow(summary, "Password", "Hidden for your security");
+
+  summary.hidden = false;
+  actions.hidden = false;
+}
+
+// Submit application and open the members' homepage.
+document.getElementById("submitBtn").addEventListener("click", function () {
+
+  var problem = ACMAuth.finishRegistration();
+
+  if (problem) {
+
+    document.getElementById("message").textContent = problem;
+    return;
+
+  }
+
+  window.location.href = "homepage.html";
+
+});
+
+showConfirmation();
+
+</script>
+
+</body>
+</html>

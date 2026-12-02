@@ -1,0 +1,629 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>UNCP-ACM Student Chapter – Members</title>
+
+  <link rel="stylesheet" href="theme1.css">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="home.css">
+
+  <script src="auth.js"></script>
+  <script>
+    // Members only: anyone who isn't logged in goes back to the landing page.
+    ACMAuth.requireLogin();
+  </script>
+
+  <script src="site.js"></script>
+</head>
+
+<body>
+
+<div class="grid-container homeGrid" id="home" data-view="home">
+
+  <!-- Header -->
+  <header class="acmBanner">
+
+    <img
+      src="UNCP-Logo.png"
+      alt="University of North Carolina at Pembroke seal"
+      class="logo"
+    >
+
+    <div class="bannerTitle">
+      <p>UNIVERSITY OF NORTH CAROLINA AT PEMBROKE</p>
+      <h1>Association for Computing Machinery</h1>
+      <h2>STUDENT CHAPTER</h2>
+    </div>
+
+    <div class="bannerTagline">
+      INNOVATE &bull; CONNECT &bull; CREATE
+    </div>
+
+  </header>
+
+  <!-- Navigation Bar -->
+  <div class="navBar">
+
+    <button
+      class="menuToggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="siteNav"
+    >
+      Menu
+    </button>
+
+    <nav id="siteNav">
+      <ul>
+        <li><a href="#home" aria-current="page">Home</a></li>
+        <li><a href="#acm">About ACM</a></li>
+        <li><a href="#events">What We Do</a></li>
+        <li><a href="#updates">What's Happening</a></li>
+        <li><a href="#certificate">Certificate</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+
+        <li class="right">
+          <a id="logout" href="index.html">Log out</a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <!-- Home / Welcome Section -->
+  <div class="welcomeSection" data-section="home">
+
+    <!-- Welcome Video -->
+      <div class="welcomeVideo">
+
+        <h2>Welcome to UNCP ACM!</h2>
+
+        <div class="videoContainer">
+          <iframe
+            src="https://www.youtube.com/embed/c19AVSNaXEk?autoplay=1&mute=1&loop=1&playlist=c19AVSNaXEk"
+            title="UNCP ACM Introduction Video"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+      </div>
+
+      <!-- Welcome Introduction -->
+      <div class="welcomeText">
+
+        <h2>Discover. Learn. Create.</h2>
+
+        <p>
+          Welcome to the Association for Computing Machinery (ACM)
+          Student Chapter at the University of North Carolina at Pembroke!
+        </p>
+
+        <p>
+          We bring together students interested in technology,
+          programming, cybersecurity, artificial intelligence,
+          and other areas of computing.
+        </p>
+
+        <p>
+          Whether you are a beginner or already have experience,
+          there is something for you here. Join us to develop new
+          skills, meet other students, participate in activities,
+          and explore opportunities in the technology field.
+        </p>
+
+        <h3>Ready to get involved?</h3>
+
+        <p>
+          Explore our activities, upcoming events, and membership
+          opportunities to see what UNCP ACM has to offer.
+        </p>
+
+        <a href="#events" class="welcomeButton">
+          Explore What We Do
+        </a>
+
+      </div>
+
+    </div>
+
+    
+  <!-- About ACM -->
+  <div class="box" id="acm" data-section="acm">
+
+    <h2>Association for Computing Machinery (ACM)</h2>
+    <hr>
+
+    <img src="ACM Students.png" alt="Screenshot of the official ACM website" class="center">
+
+    <p>
+      The Association for Computing Machinery (ACM) is the world's
+      largest educational and scientific computing society. Founded
+      in 1947, ACM connects students, educators, researchers, and
+      technology professionals from around the world to advance
+      computing as both a science and a profession.
+    </p>
+
+    <p>
+      ACM provides opportunities for individuals to expand their
+      knowledge, develop professional skills, and stay informed
+      about new developments in technology. Through educational
+      resources, research publications, conferences, workshops,
+      and networking opportunities, ACM encourages innovation,
+      collaboration, and lifelong learning.
+    </p>
+
+    <p>
+      ACM also supports student chapters at universities worldwide.
+      These chapters allow students to connect with others who share
+      an interest in computing, participate in technical activities,
+      explore career opportunities, and gain experience beyond
+      the classroom.
+    </p>
+
+    <p>
+      <strong>Learn More:</strong> Visit the official ACM website to
+      explore its resources, membership opportunities, and global
+      computing community.
+    </p>
+
+    <p>
+      <a href="https://www.acm.org/" target="_blank" rel="noopener">
+        Visit the Official ACM Website
+      </a>
+    </p>
+
+  </div>
+
+  <!-- What We Do -->
+  <div class="box" id="events" data-section="events">
+
+    <h2>What we do</h2>
+    <hr>
+
+    <p>
+      The
+      <a
+        href="https://uncp.presence.io/organization/association-for-computing-machinery-student-chapter-2"
+        target="_blank"
+        rel="noopener"
+      >Association for Computing Machinery Student Chapter</a>
+      at the University of North Carolina at Pembroke is a student-led
+      organization open to anyone interested in computing, programming,
+      software development, cybersecurity, artificial intelligence,
+      and related technologies.
+    </p>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>Regular meetings</h3>
+        <p>
+          Meet other students who share your interest in computing
+          at our campus meetings.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Workshops</h3>
+        <p>
+          Learn new tools and skills in hands-on workshops.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Coding challenges</h3>
+        <p>
+          Sharpen your skills with coding challenges and regional
+          tech events.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Interview practice</h3>
+        <p>
+          Practice for technical interviews before you need them.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Collaborative projects</h3>
+        <p>
+          Team up with other members to build something together.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Robotic initiatives</h3>
+        <p>
+          Get hands-on with robotics and hardware projects.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Hackathons</h3>
+        <p>
+          Build, network, and collaborate at the Hackulator Hackathon,
+          which helps students prepare for larger computing competitions.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Guest speakers</h3>
+        <p>
+          Hear from guest speakers and learn from people working
+          in the field.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Professional development</h3>
+        <p>
+          Build skills and connections that help your future career
+          in computing.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Social events</h3>
+        <p>
+          Get to know people at involvement fairs with food and
+          other social events.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- What's Happening -->
+  <div class="box" id="updates" data-section="updates">
+
+    <h2>What's happening</h2>
+    <hr>
+
+    <div class="cards">
+
+      <div class="card">
+        <span class="tag">Hackathon</span>
+        <h3>Hackulator Hackathon</h3>
+        <p>
+          The chapter is preparing its upcoming hackathon, where
+          students network, build and collaborate while getting
+          ready for larger computing competitions.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Certification</span>
+        <h3>Certification Reimbursement</h3>
+        <p>
+          The chapter has offered a certification reimbursement
+          program for passing qualifying exams.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Partnership</span>
+        <h3>Cyber Defense Education Center</h3>
+        <p>
+          The chapter connects with UNCP's
+          <a
+            href="https://www.uncp.edu/academics/colleges-and-schools/college-of-arts-and-sciences/research/cyber-defense-education-center.html"
+            target="_blank"
+            rel="noopener"
+          >Cyber Defense Education Center</a>.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Leadership</span>
+        <h3>Leadership Opportunities</h3>
+        <p>
+          Student officer positions are open for the academic term.
+        </p>
+      </div>
+
+    </div>
+
+    <p>
+      Explore events and membership details on the chapter's
+      <a
+        href="https://uncp.presence.io/organization/association-for-computing-machinery-student-chapter-2"
+        target="_blank"
+        rel="noopener"
+      >campus page</a>,
+      or follow updates on the
+      <a
+        href="https://www.instagram.com/uncp_acm/"
+        target="_blank"
+        rel="noopener"
+      >UNCP ACM Instagram page</a>.
+    </p>
+
+  </div>
+
+  
+<!-- Certificate Information -->
+<div class="box" id="certificate" data-section="certificate">
+
+  <h2>Certificate of Participation!</h2>
+  <hr>
+
+  <p>
+    Every step you take in ACM is an opportunity to build skills,
+    gain experience, and grow with your peers. Whether you attend
+    workshops, participate in chapter activities, complete technical
+    training, or pursue professional certifications, your efforts
+    contribute to your personal and professional development.
+  </p>
+
+  <h3>Certificates and Professional Certifications</h3>
+
+  <p>
+    ACM encourages members to continue learning and developing
+    skills in different areas of technology. Through educational
+    resources, online courses, workshops, and certification
+    preparation programs, members can explore opportunities
+    to strengthen their technical knowledge.
+  </p>
+
+  <p>Some areas of certification and professional training include:</p>
+
+  <ul>
+    <li><strong>Cybersecurity:</strong> CompTIA Security+, Network+, and other security-related certifications.</li>
+    <li><strong>Cloud Computing:</strong> Amazon Web Services (AWS), Microsoft Azure, and Google Cloud certifications.</li>
+    <li><strong>Programming and Software Development:</strong> Programming languages, software development, and web development training.</li>
+    <li><strong>Data Analytics:</strong> Tableau, data analysis, database management, and data visualization.</li>
+    <li><strong>Networking and IT:</strong> CompTIA Network+, IT fundamentals, and networking-related certifications.</li>
+    <li><strong>Artificial Intelligence:</strong> AI fundamentals, machine learning, and emerging technology training.</li>
+  </ul>
+
+  <p>
+    ACM members can also explore online learning resources,
+    technical courses, interactive labs, and certification
+    preparation materials through the
+    <a href="https://learning.acm.org/" target="_blank" rel="noopener">
+      ACM Learning Center
+    </a>.
+  </p>
+
+  <h3>Certificate Reimbursement Program</h3>
+
+  <p>
+    We believe that financial limitations should not prevent
+    students from pursuing professional development opportunities.
+    To encourage members to expand their technical knowledge and
+    earn industry-recognized credentials, the UNCP ACM Chapter
+    has offered a certification reimbursement program for members
+    who successfully pass qualifying certification exams.
+  </p>
+
+  <p>
+    This program provides an opportunity for eligible members
+    to receive financial reimbursement for approved certification
+    exams after successfully passing them. Earning professional
+    certifications can help students strengthen their resumes,
+    demonstrate their technical abilities, and become more
+    competitive when applying for internships and jobs.
+  </p>
+
+  <p>
+    <strong>Interested in participating?</strong> Contact an ACM
+    chapter officer to learn about current eligibility requirements,
+    qualifying exams, reimbursement amounts, and the application
+    process. Members should confirm approval requirements before
+    registering for an exam.
+  </p>
+
+  <h3>Showcase Your Achievement!</h3>
+
+  <p>
+    We encourage members to share their completed courses, earned certifications, and participation achievements with the chapter.
+  </p>
+
+  <img src="ACM-Certificate-Completion.jpeg" alt="ACM Certificate of Completion" class="center">
+
+</div>
+
+
+  <!-- Frequently Asked Questions -->
+  <div class="box" id="faq" data-section="faq">
+
+    <h2>Frequently asked questions</h2>
+    <hr>
+
+    <details>
+      <summary>Do I have to be a computer science major?</summary>
+      <p>
+        No. The club is open to anyone interested in computing,
+        programming, software development, cybersecurity, artificial
+        intelligence, and related technologies.
+      </p>
+    </details>
+
+    <details>
+      <summary>Do I need coding experience?</summary>
+      <p>
+        No. Beginners are welcome, and there are workshops, coding
+        challenges and guest speakers to help you learn.
+      </p>
+    </details>
+
+    <details>
+      <summary>What is the certification reimbursement program?</summary>
+      <p>
+        The chapter has offered a certification reimbursement program
+        for members who pass qualifying exams. Ask an officer for the
+        current details.
+      </p>
+    </details>
+
+    <details>
+      <summary>Can I become an officer?</summary>
+      <p>
+        Student officer positions are open for the academic term.
+        Ask us how to get involved.
+      </p>
+    </details>
+
+    <details>
+      <summary>Where do I find meeting times and events?</summary>
+      <p>
+        Check the chapter's
+        <a
+          href="https://uncp.presence.io/organization/association-for-computing-machinery-student-chapter-2"
+          target="_blank"
+          rel="noopener"
+        >campus page</a>
+        or the
+        <a
+          href="https://www.instagram.com/uncp_acm/"
+          target="_blank"
+          rel="noopener"
+        >UNCP ACM Instagram page</a>
+        for updates.
+      </p>
+    </details>
+
+  </div>
+
+  <!-- Contact Information -->
+  <div class="box" id="contact" data-section="contact">
+
+    <h2>Contact us</h2>
+    <hr>
+
+    <p>
+      Questions? Message us on the
+      <a
+        href="https://www.instagram.com/uncp_acm/"
+        target="_blank"
+        rel="noopener"
+      >UNCP ACM Instagram page</a>
+      or email a chapter officer, as listed through the
+      <a
+        href="https://www.uncp.edu/academics/colleges-and-schools/college-of-arts-and-sciences/mathematics-and-computer-science/index.html"
+        target="_blank"
+        rel="noopener"
+      >Department of Mathematics and Computer Science</a>:
+    </p>
+
+    <ul class="contactList">
+
+      <li>
+        <strong>President:</strong> Allyson Taylor<br>
+        <a href="mailto:at0080@bravemail.uncp.edu">
+          at0080@bravemail.uncp.edu
+        </a>
+      </li>
+
+      <li>
+        <strong>Vice President:</strong> Ezequiel Delgado Diaz<br>
+        <a href="mailto:ed0031@bravemail.uncp.edu">
+          ed0031@bravemail.uncp.edu
+        </a>
+      </li>
+
+      <li>
+        <strong>Secretary:</strong> Eniola Osunsanya<br>
+        <a href="mailto:eao010@bravemail.uncp.edu">
+          eao010@bravemail.uncp.edu
+        </a>
+      </li>
+
+    </ul>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>
+      <a href="#home">Home</a> |
+      <a href="#">Terms of Use</a> |
+      <a href="#contact">Contact Us</a>
+    </p>
+
+    <p>
+      PEMBROKE - NC &#8226; (910) 521-6000 &#8226;<br>
+      <span class="copyright">Copyright &copy; 2026 UNCP ACM</span>
+      All Rights Reserved
+    </p>
+  </footer>
+
+</div>
+
+<script>
+
+  // Log out: end the session and return to the landing page.
+
+  var logoutLink = document.getElementById("logout");
+
+  logoutLink.textContent = "Log out (" + ACMAuth.currentUser() + ")";
+
+  logoutLink.addEventListener("click", function () {
+    ACMAuth.logout();
+  });
+
+
+  // Navigation: show the selected section using the URL hash.
+
+  (function () {
+
+    var grid = document.getElementById("home");
+
+    var links = document.querySelectorAll("#siteNav a[href^='#']");
+
+    var views = [
+      "home",
+      "acm",
+      "events",
+      "updates",
+      "certificate",
+      "faq",
+      "contact"
+    ];
+
+    function showView() {
+
+      var name = window.location.hash.slice(1);
+
+      if (views.indexOf(name) === -1) {
+        name = "home";
+      }
+
+      grid.setAttribute("data-view", name);
+
+      Array.prototype.forEach.call(links, function (a) {
+
+        if (a.hash === "#" + name) {
+          a.setAttribute("aria-current", "page");
+        } else {
+          a.removeAttribute("aria-current");
+        }
+
+      });
+
+      window.scrollTo({
+        top: 0,
+        behavior: "instant"
+      });
+
+    }
+
+    window.addEventListener("hashchange", showView);
+
+    showView();
+
+  })();
+
+</script>
+
+</body>
+</html>
