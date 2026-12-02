@@ -1,7 +1,5 @@
 // Shared by every page: demo accounts and login.
-// Accounts live in this browser's localStorage only (no server). Passwords are
-// stored as a salted SHA-256 hash, never as plain text. This is fine for a class
-// demo, but it is NOT real security; a real site needs a backend (Step 2).
+// Accounts live in this browser's localStorage only (no server). Passwords are stored as a salted SHA-256 hash, never as plain text.
 var ACMAuth = (function () {
   var ACCOUNTS_KEY = "acmAccounts";            // localStorage: all registered members
   var SESSION_KEY = "acmCurrentUser";          // sessionStorage: who is logged in (this tab)
